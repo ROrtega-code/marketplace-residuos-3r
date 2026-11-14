@@ -1,0 +1,285 @@
+<!DOCTYPE html>
+<html lang="pt-BR">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Home</title>
+    <style>
+        * { margin: 0; padding: 0; box-sizing: border-box; font-family: 'Segoe UI', Arial, sans-serif; }
+        body {
+            min-height: 100vh;
+            background: linear-gradient(180deg, #d9f2d9 0%, #4a7a4a 100%);
+        }
+        nav {
+            display: flex;
+            align-items: center;
+            justify-content: space-between;
+            gap: 24px;
+            padding: 16px 32px;
+            background: #cdeecd;
+            flex-wrap: wrap;
+        }
+        .logo {
+            display: flex;
+            align-items: center;
+            gap: 6px;
+            font-weight: bold;
+            font-size: 22px;
+            color: #2f6b2f;
+            text-decoration: none;
+        }
+        .nav-center { display: flex; align-items: center; gap: 28px; flex: 1; justify-content: center; flex-wrap: wrap; }
+        .nav-center a { color: #2f6b2f; text-decoration: none; font-size: 16px; }
+        .busca-form { position: relative; display: flex; align-items: center; }
+        .busca {
+            border: none;
+            border-radius: 20px;
+            padding: 8px 36px 8px 16px;
+            background: #e9e9e9;
+            font-size: 14px;
+            width: 200px;
+        }
+        .busca-btn {
+            position: absolute;
+            right: 10px;
+            background: none;
+            border: none;
+            cursor: pointer;
+            font-size: 14px;
+        }
+        .nav-right { display: flex; align-items: center; gap: 12px; }
+        .notif-icon {
+            position: relative;
+            font-size: 20px;
+            text-decoration: none;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            width: 32px;
+            height: 32px;
+        }
+        .badge {
+            position: absolute;
+            top: -4px;
+            right: -4px;
+            background: #e53e3e;
+            color: white;
+            font-size: 11px;
+            font-weight: bold;
+            border-radius: 50%;
+            min-width: 18px;
+            height: 18px;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            padding: 0 4px;
+        }
+        .user-icon {
+            width: 32px;
+            height: 32px;
+            border-radius: 50%;
+            background: #ffffff;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            text-decoration: none;
+            font-size: 16px;
+        }
+        .sair-link {
+            color: #2f6b2f;
+            font-size: 13px;
+            text-decoration: none;
+        }
+
+        .hero {
+            max-width: 900px;
+            margin: 40px auto 32px;
+            background: #8ecb8e;
+            border-radius: 32px;
+            padding: 48px;
+        }
+        .hero h1 {
+            color: #2f6b2f;
+            font-size: 34px;
+            font-weight: 500;
+            line-height: 1.3;
+            margin-bottom: 20px;
+        }
+        .hero p { color: #eafaea; font-size: 22px; }
+
+        .categorias-row, .feed-row {
+            max-width: 900px;
+            margin: 0 auto 32px;
+            padding: 0 24px;
+        }
+        .categorias-row h2, .feed-row h2 {
+            color: #1f4d1f;
+            font-size: 20px;
+            font-weight: 500;
+            margin-bottom: 14px;
+        }
+        .chips { display: flex; flex-wrap: wrap; gap: 10px; }
+        .chip {
+            background: #3d8f45;
+            color: #ffffff;
+            text-decoration: none;
+            padding: 8px 18px;
+            border-radius: 20px;
+            font-size: 14px;
+        }
+
+        .feed-header { display: flex; align-items: center; justify-content: space-between; margin-bottom: 14px; }
+        .ver-todos { color: #1f4d1f; text-decoration: none; font-size: 14px; font-weight: bold; }
+        .feed-grid {
+            display: grid;
+            grid-template-columns: repeat(auto-fill, minmax(180px, 1fr));
+            gap: 16px;
+        }
+        .feed-card {
+            background: #3d8f45;
+            border-radius: 20px;
+            padding: 14px;
+            color: #ffffff;
+        }
+        .feed-card img {
+            width: 100%;
+            height: 100px;
+            object-fit: cover;
+            border-radius: 12px;
+            margin-bottom: 8px;
+        }
+        .feed-card h4 { font-size: 14px; margin-bottom: 4px; }
+        .feed-card p { font-size: 12px; color: #eafaea; }
+        .feed-vazio {
+            background: #ffffff;
+            border-radius: 16px;
+            padding: 20px;
+            color: #4a4a4a;
+            font-size: 14px;
+        }
+
+        footer {
+            background: #2a2a2a;
+            color: #e0e0e0;
+            margin-top: 48px;
+            padding: 40px 24px;
+            display: grid;
+            grid-template-columns: repeat(auto-fit, minmax(180px, 1fr));
+            gap: 32px;
+            max-width: 1100px;
+            margin-left: auto;
+            margin-right: auto;
+            border-radius: 24px 24px 0 0;
+        }
+        footer h3 {
+            color: #ffffff;
+            font-size: 13px;
+            font-weight: 700;
+            letter-spacing: 0.5px;
+            text-transform: uppercase;
+            margin-bottom: 16px;
+        }
+        footer ul { list-style: none; }
+        footer li { margin-bottom: 10px; }
+        footer a { color: #b8d8b8; text-decoration: none; font-size: 14px; }
+        footer a:hover { text-decoration: underline; }
+        footer p { color: #cccccc; font-size: 14px; line-height: 1.6; }
+    </style>
+</head>
+<body>
+    <nav>
+        <a class="logo" href="/home">🏠🌱 3R</a>
+        <div class="nav-center">
+            <a href="/comprar">Comprar</a>
+            <a href="/materiais">Vender</a>
+            <a href="/sobre">Sobre nós</a>
+            <form class="busca-form" method="GET" action="/comprar">
+                <input class="busca" type="text" name="q" placeholder="Buscar">
+                <button type="submit" class="busca-btn">🔍</button>
+            </form>
+        </div>
+        <div class="nav-right">
+            <a class="notif-icon" href="/mensagens" title="Mensagens">
+                💬
+                {% if mensagens_count and mensagens_count > 0 %}
+                <span class="badge">{{ mensagens_count }}</span>
+                {% endif %}
+            </a>
+            <a class="notif-icon" href="/interesses/recebidos" title="Interesses recebidos">
+                🔔
+                {% if notificacoes_count and notificacoes_count > 0 %}
+                <span class="badge">{{ notificacoes_count }}</span>
+                {% endif %}
+            </a>
+            <a class="user-icon" href="/perfil" title="Meu perfil">👤</a>
+            <a class="sair-link" href="/logout" title="Sair">Sair</a>
+        </div>
+    </nav>
+
+    <div class="hero">
+        <h1>Marketplace empresarial de reutilização de refugos</h1>
+        {% if msg %}
+        <p>{{ msg }}</p>
+        {% endif %}
+    </div>
+
+    <div class="categorias-row">
+        <h2>Categorias</h2>
+        <div class="chips">
+            {% for cat in categorias %}
+            <a class="chip" href="{{ url_for('comprar', q=cat[0]) }}">{{ cat[0] }}</a>
+            {% endfor %}
+        </div>
+    </div>
+
+    <div class="feed-row">
+        <div class="feed-header">
+            <h2>Recém-publicados</h2>
+            <a class="ver-todos" href="/comprar">Ver todos →</a>
+        </div>
+        {% if recentes %}
+        <div class="feed-grid">
+            {% for r in recentes %}
+            <div class="feed-card">
+                {% if r[1] %}
+                <img src="{{ url_for('static', filename='uploads/' + r[1]) }}" alt="{{ r[0] }}">
+                {% endif %}
+                <h4>{{ r[0] }}</h4>
+                <p>{{ r[2] }} · {{ r[3] }}</p>
+            </div>
+            {% endfor %}
+        </div>
+        {% else %}
+        <div class="feed-vazio">Nenhum material disponível de outras empresas ainda.</div>
+        {% endif %}
+    </div>
+
+    <footer>
+        <div>
+            <h3>O que você procura?</h3>
+            <ul>
+                {% for cat in categorias %}
+                <li><a href="{{ url_for('comprar', q=cat[0]) }}">{{ cat[0] }}</a></li>
+                {% endfor %}
+            </ul>
+        </div>
+        <div>
+            <h3>No 3R</h3>
+            <ul>
+                <li><a href="/home">Home</a></li>
+                <li><a href="/comprar">Comprar</a></li>
+                <li><a href="/materiais">Vender</a></li>
+                <li><a href="/sobre">Sobre nós</a></li>
+            </ul>
+        </div>
+        <div>
+            <h3>Projeto acadêmico</h3>
+            <p>Desenvolvido no Curso Técnico em Informática do IFRS Campus Sapiranga.</p>
+        </div>
+        <div>
+            <h3>Área de atuação</h3>
+            <p>Sapiranga e região (RS)</p>
+        </div>
+    </footer>
+</body>
+</html>

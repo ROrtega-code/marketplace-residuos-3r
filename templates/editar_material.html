@@ -1,0 +1,136 @@
+<!DOCTYPE html>
+<html lang="pt-BR">
+<head>
+    <meta charset="UTF-8">
+    <title>Editar material</title>
+    <style>
+        * { box-sizing: border-box; }
+        body {
+            margin: 0;
+            min-height: 100vh;
+            font-family: 'Segoe UI', Arial, sans-serif;
+            background: linear-gradient(180deg, #d9f2d9 0%, #4a7a4a 100%);
+        }
+        nav {
+            display: flex;
+            align-items: center;
+            justify-content: space-between;
+            padding: 16px 32px;
+            background: #cdeecd;
+        }
+        .logo {
+            display: flex;
+            align-items: center;
+            gap: 6px;
+            font-weight: bold;
+            font-size: 20px;
+            color: #2f6b2f;
+            text-decoration: none;
+        }
+        .nav-links { display: flex; gap: 24px; align-items: center; }
+        .nav-links a { color: #2f6b2f; text-decoration: none; font-size: 15px; }
+        .nav-links a.active { font-weight: bold; }
+
+        .container { max-width: 480px; margin: 40px auto; padding: 0 16px; }
+        .card {
+            background: #3d8f45;
+            border-radius: 32px;
+            padding: 32px;
+        }
+        .foto-atual {
+            color: #eafaea;
+            font-size: 13px;
+            margin-bottom: 6px;
+        }
+        label {
+            display: block;
+            color: #ffffff;
+            font-size: 15px;
+            margin: 14px 0 6px;
+        }
+        input, select, textarea {
+            width: 100%;
+            padding: 12px 18px;
+            border: none;
+            border-radius: 20px;
+            font-size: 15px;
+            font-family: inherit;
+            outline: none;
+            background: #ffffff;
+        }
+        input[type="file"] { padding: 10px 14px; }
+        textarea { border-radius: 16px; resize: vertical; }
+        .msg {
+            background: #ffffff;
+            color: #a33;
+            border-radius: 12px;
+            padding: 10px 16px;
+            font-size: 14px;
+            text-align: center;
+            margin-top: 16px;
+        }
+        button[type="submit"] {
+            width: 100%;
+            margin-top: 24px;
+            padding: 14px;
+            border: none;
+            border-radius: 24px;
+            background: #173d17;
+            color: #ffffff;
+            font-size: 17px;
+            font-weight: bold;
+            cursor: pointer;
+        }
+    </style>
+</head>
+<body>
+    <nav>
+        <a class="logo" href="/home">🏠🌱 3R</a>
+        <div class="nav-links">
+            <a href="/materiais" class="active">Vender</a>
+            <a href="/perfil">Perfil</a>
+            <a href="/sobre">Sobre nós</a>
+            <a href="/mensagens" title="Mensagens">💬{% if mensagens_count and mensagens_count > 0 %} ({{ mensagens_count }}){% endif %}</a>
+            <a href="/interesses/recebidos" title="Interesses recebidos">🔔{% if notificacoes_count and notificacoes_count > 0 %} ({{ notificacoes_count }}){% endif %}</a>
+            <a href="/logout">Sair</a>
+        </div>
+    </nav>
+
+    <div class="container">
+        <div class="card">
+            <form method="POST" enctype="multipart/form-data">
+                <label>Foto do material</label>
+                {% if material[7] %}
+                <p class="foto-atual">Já tem uma foto salva — envie uma nova só se quiser trocar.</p>
+                {% endif %}
+                <input type="file" name="foto" accept="image/*">
+
+                <label>Título</label>
+                <input type="text" name="titulo" value="{{ material[2] }}" required>
+
+                <label>Categoria</label>
+                <select name="categoria_id" required>
+                    {% for cat in categorias %}
+                    <option value="{{ cat[0] }}" {% if cat[0] == material[3] %}selected{% endif %}>{{ cat[1] }}</option>
+                    {% endfor %}
+                </select>
+
+                <label>Descrição</label>
+                <textarea name="descricao" rows="4">{{ material[4] or '' }}</textarea>
+
+                <label>Quantidade</label>
+                <input type="number" name="quantidade" step="0.01" min="0" value="{{ material[5] }}" required>
+
+                <label>Unidade</label>
+                <input type="text" name="unidade" value="{{ material[6] }}" required>
+
+                {% if msg %}
+                <div class="msg">{{ msg }}</div>
+                {% endif %}
+
+                <button type="submit">Salvar alterações</button>
+            </form>
+        </div>
+    </div>
+</body>
+</html>

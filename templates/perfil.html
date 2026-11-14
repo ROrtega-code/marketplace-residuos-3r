@@ -1,0 +1,212 @@
+<!DOCTYPE html>
+<html lang="pt-BR">
+<head>
+    <meta charset="UTF-8">
+    <title>Meu perfil</title>
+    <style>
+        * { box-sizing: border-box; }
+        body {
+            margin: 0;
+            min-height: 100vh;
+            font-family: 'Segoe UI', Arial, sans-serif;
+            background: linear-gradient(180deg, #d9f2d9 0%, #4a7a4a 100%);
+        }
+        nav {
+            display: flex;
+            align-items: center;
+            justify-content: space-between;
+            gap: 24px;
+            padding: 16px 32px;
+            background: #cdeecd;
+            flex-wrap: wrap;
+        }
+        .logo {
+            display: flex;
+            align-items: center;
+            gap: 6px;
+            font-weight: bold;
+            font-size: 22px;
+            color: #2f6b2f;
+            text-decoration: none;
+        }
+        .nav-center { display: flex; align-items: center; gap: 28px; flex: 1; justify-content: center; flex-wrap: wrap; }
+        .nav-center a { color: #2f6b2f; text-decoration: none; font-size: 16px; }
+        .nav-center a.active { font-weight: bold; }
+        .busca-form { position: relative; display: flex; align-items: center; }
+        .busca {
+            border: none;
+            border-radius: 20px;
+            padding: 8px 36px 8px 16px;
+            background: #e9e9e9;
+            font-size: 14px;
+            width: 200px;
+        }
+        .busca-btn {
+            position: absolute;
+            right: 10px;
+            background: none;
+            border: none;
+            cursor: pointer;
+            font-size: 14px;
+        }
+        .nav-right { display: flex; align-items: center; gap: 12px; }
+        .notif-icon {
+            position: relative;
+            font-size: 20px;
+            text-decoration: none;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            width: 32px;
+            height: 32px;
+        }
+        .badge {
+            position: absolute;
+            top: -4px;
+            right: -4px;
+            background: #e53e3e;
+            color: white;
+            font-size: 11px;
+            font-weight: bold;
+            border-radius: 50%;
+            min-width: 18px;
+            height: 18px;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            padding: 0 4px;
+        }
+        .user-icon {
+            width: 32px;
+            height: 32px;
+            border-radius: 50%;
+            background: #ffffff;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            text-decoration: none;
+            font-size: 16px;
+        }
+        .sair-link {
+            color: #2f6b2f;
+            font-size: 13px;
+            text-decoration: none;
+        }
+
+        .container { max-width: 480px; margin: 40px auto; padding: 0 16px; }
+        .card {
+            background: #3d8f45;
+            border-radius: 32px;
+            padding: 32px;
+        }
+        .card h1 { color: #ffffff; font-size: 22px; font-weight: 500; margin-bottom: 8px; }
+        label {
+            display: block;
+            color: #ffffff;
+            font-size: 15px;
+            margin: 14px 0 6px;
+        }
+        input {
+            width: 100%;
+            padding: 12px 18px;
+            border: none;
+            border-radius: 20px;
+            font-size: 15px;
+            outline: none;
+        }
+        input:disabled { background: rgba(255,255,255,0.6); color: #555; }
+        .msg {
+            background: #ffffff;
+            color: #1f4d1f;
+            border-radius: 12px;
+            padding: 10px 16px;
+            font-size: 14px;
+            text-align: center;
+            margin-top: 16px;
+        }
+        button[type="submit"] {
+            width: 100%;
+            margin-top: 24px;
+            padding: 14px;
+            border: none;
+            border-radius: 24px;
+            background: #173d17;
+            color: #ffffff;
+            font-size: 17px;
+            font-weight: bold;
+            cursor: pointer;
+        }
+    </style>
+</head>
+<body>
+    <nav>
+        <a class="logo" href="/home">🏠🌱 3R</a>
+        <div class="nav-center">
+            <a href="/comprar">Comprar</a>
+            <a href="/materiais">Vender</a>
+            <a href="/sobre">Sobre nós</a>
+            <form class="busca-form" method="GET" action="/comprar">
+                <input class="busca" type="text" name="q" placeholder="Buscar">
+                <button type="submit" class="busca-btn">🔍</button>
+            </form>
+        </div>
+        <div class="nav-right">
+            <a class="notif-icon" href="/mensagens" title="Mensagens">
+                💬
+                {% if mensagens_count and mensagens_count > 0 %}
+                <span class="badge">{{ mensagens_count }}</span>
+                {% endif %}
+            </a>
+            <a class="notif-icon" href="/interesses/recebidos" title="Interesses recebidos">
+                🔔
+                {% if notificacoes_count and notificacoes_count > 0 %}
+                <span class="badge">{{ notificacoes_count }}</span>
+                {% endif %}
+            </a>
+            <a class="user-icon" href="/perfil" title="Meu perfil">👤</a>
+            <a class="sair-link" href="/logout" title="Sair">Sair</a>
+        </div>
+    </nav>
+
+    <div class="container">
+        <div class="card">
+            <h1>Meu perfil</h1>
+
+            {% if msg %}
+            <div class="msg">{{ msg }}</div>
+            {% endif %}
+
+            <form method="POST">
+                <label>Nome da empresa</label>
+                <input type="text" name="nome_empresa" value="{{ empresa[1] }}" required>
+
+                <label>CNPJ</label>
+                <input type="text" value="{{ empresa[2] }}" disabled>
+
+                <label>E-mail</label>
+                <input type="email" name="email" value="{{ empresa[3] }}" required>
+
+                <label>Telefone</label>
+                <input type="text" name="telefone" value="{{ empresa[4] or '' }}">
+
+                <label>Cidade</label>
+                <input type="text" name="cidade" value="{{ empresa[5] }}" required>
+
+                <label>Estado (UF)</label>
+                <input type="text" name="estado" maxlength="2" value="{{ empresa[6] }}" required>
+
+                <label>Segmento</label>
+                <input type="text" name="segmento" value="{{ empresa[7] or '' }}">
+
+                <label>Nova senha (deixe em branco pra manter a atual)</label>
+                <input type="password" name="nova_senha">
+
+                <label>Repetir nova senha</label>
+                <input type="password" name="nova_senha_2">
+
+                <button type="submit">Salvar alterações</button>
+            </form>
+        </div>
+    </div>
+</body>
+</html>

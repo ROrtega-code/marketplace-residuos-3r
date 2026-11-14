@@ -1,0 +1,224 @@
+<!DOCTYPE html>
+<html lang="pt-BR">
+<head>
+    <meta charset="UTF-8">
+    <title>Comprar</title>
+    <style>
+        * { margin: 0; padding: 0; box-sizing: border-box; font-family: 'Segoe UI', Arial, sans-serif; }
+        body {
+            min-height: 100vh;
+            background: linear-gradient(180deg, #d9f2d9 0%, #4a7a4a 100%);
+        }
+        nav {
+            display: flex;
+            align-items: center;
+            justify-content: space-between;
+            gap: 24px;
+            padding: 16px 32px;
+            background: #cdeecd;
+            flex-wrap: wrap;
+        }
+        .logo {
+            display: flex;
+            align-items: center;
+            gap: 6px;
+            font-weight: bold;
+            font-size: 22px;
+            color: #2f6b2f;
+            text-decoration: none;
+        }
+        .nav-center { display: flex; align-items: center; gap: 28px; flex: 1; justify-content: center; flex-wrap: wrap; }
+        .nav-center a { color: #2f6b2f; text-decoration: none; font-size: 16px; }
+        .nav-center a.active { font-weight: bold; }
+        .busca-form { position: relative; display: flex; align-items: center; }
+        .busca {
+            border: none;
+            border-radius: 20px;
+            padding: 8px 36px 8px 16px;
+            background: #e9e9e9;
+            font-size: 14px;
+            width: 200px;
+        }
+        .busca-btn {
+            position: absolute;
+            right: 10px;
+            background: none;
+            border: none;
+            cursor: pointer;
+            font-size: 14px;
+        }
+        .nav-right { display: flex; align-items: center; gap: 12px; }
+        .notif-icon {
+            position: relative;
+            font-size: 20px;
+            text-decoration: none;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            width: 32px;
+            height: 32px;
+        }
+        .badge {
+            position: absolute;
+            top: -4px;
+            right: -4px;
+            background: #e53e3e;
+            color: white;
+            font-size: 11px;
+            font-weight: bold;
+            border-radius: 50%;
+            min-width: 18px;
+            height: 18px;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            padding: 0 4px;
+        }
+        .user-icon {
+            width: 32px;
+            height: 32px;
+            border-radius: 50%;
+            background: #ffffff;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            text-decoration: none;
+            font-size: 16px;
+        }
+        .sair-link {
+            color: #2f6b2f;
+            font-size: 13px;
+            text-decoration: none;
+        }
+
+        .container { max-width: 1000px; margin: 40px auto; padding: 0 24px; }
+        h1 { color: #1f4d1f; font-size: 26px; font-weight: 500; margin-bottom: 24px; }
+
+        .grid {
+            display: grid;
+            grid-template-columns: repeat(auto-fill, minmax(220px, 1fr));
+            gap: 20px;
+        }
+        .card {
+            background: #3d8f45;
+            border-radius: 24px;
+            padding: 20px;
+            color: #ffffff;
+            display: flex;
+            flex-direction: column;
+        }
+        .card img {
+            width: 100%;
+            height: 140px;
+            object-fit: cover;
+            border-radius: 16px;
+            margin-bottom: 12px;
+        }
+        .card h3 { font-size: 17px; margin-bottom: 8px; }
+        .card p { font-size: 14px; margin: 3px 0; color: #eafaea; }
+        .vendedor { font-style: italic; margin-top: 6px !important; }
+        .descricao { font-size: 13px !important; opacity: 0.9; }
+
+        .card-actions { display: flex; gap: 8px; margin-top: 14px; }
+        .card-actions a, .card-actions form { flex: 1; }
+        .btn-conversar, .btn-interesse {
+            display: block;
+            width: 100%;
+            padding: 10px;
+            border: none;
+            border-radius: 20px;
+            font-size: 13px;
+            font-weight: bold;
+            cursor: pointer;
+            text-align: center;
+            text-decoration: none;
+            box-sizing: border-box;
+        }
+        .btn-conversar { background: rgba(255,255,255,0.25); color: #ffffff; }
+        .btn-interesse { background: #173d17; color: #ffffff; }
+        .ja-interessado {
+            display: inline-block;
+            margin-top: 14px;
+            padding: 8px 14px;
+            border-radius: 16px;
+            background: rgba(255,255,255,0.2);
+            font-size: 13px;
+            text-align: center;
+        }
+
+        .vazio {
+            background: #ffffff;
+            border-radius: 20px;
+            padding: 32px;
+            text-align: center;
+            color: #4a4a4a;
+        }
+    </style>
+</head>
+<body>
+    <nav>
+        <a class="logo" href="/home">🏠🌱 3R</a>
+        <div class="nav-center">
+            <a href="/comprar" class="active">Comprar</a>
+            <a href="/materiais">Vender</a>
+            <a href="/sobre">Sobre nós</a>
+            <form class="busca-form" method="GET" action="/comprar">
+                <input class="busca" type="text" name="q" placeholder="Buscar" value="{{ termo or '' }}">
+                <button type="submit" class="busca-btn">🔍</button>
+            </form>
+        </div>
+        <div class="nav-right">
+            <a class="notif-icon" href="/mensagens" title="Mensagens">
+                💬
+                {% if mensagens_count and mensagens_count > 0 %}
+                <span class="badge">{{ mensagens_count }}</span>
+                {% endif %}
+            </a>
+            <a class="notif-icon" href="/interesses/recebidos" title="Interesses recebidos">
+                🔔
+                {% if notificacoes_count and notificacoes_count > 0 %}
+                <span class="badge">{{ notificacoes_count }}</span>
+                {% endif %}
+            </a>
+            <a class="user-icon" href="/perfil" title="Meu perfil">👤</a>
+            <a class="sair-link" href="/logout" title="Sair">Sair</a>
+        </div>
+    </nav>
+
+    <div class="container">
+        <h1>Materiais disponíveis</h1>
+
+        {% if materiais %}
+        <div class="grid">
+            {% for m in materiais %}
+            <div class="card">
+                {% if m[5] %}
+                <img src="{{ url_for('static', filename='uploads/' + m[5]) }}" alt="{{ m[1] }}">
+                {% endif %}
+                <h3>{{ m[1] }}</h3>
+                <p>{{ m[6] }}</p>
+                <p>{{ m[3] }} {{ m[4] }}</p>
+                {% if m[2] %}<p class="descricao">{{ m[2]|truncate(90) }}</p>{% endif %}
+                <p class="vendedor">Vendido por: {{ m[8] }}</p>
+
+                <div class="card-actions">
+                    <a class="btn-conversar" href="{{ url_for('conversa', empresa_id=m[7]) }}">Conversar</a>
+                    {% if m[9] %}
+                    <span class="ja-interessado">Interesse enviado</span>
+                    {% else %}
+                    <form method="POST" action="{{ url_for('novo_interesse', material_id=m[0]) }}">
+                        <button type="submit" class="btn-interesse">Tenho interesse</button>
+                    </form>
+                    {% endif %}
+                </div>
+            </div>
+            {% endfor %}
+        </div>
+        {% else %}
+        <div class="vazio">
+            {% if termo %}Nenhum resultado pra "{{ termo }}".{% else %}Nenhum material disponível de outras empresas ainda.{% endif %}
+        </div>
+        {% endif %}
+    </div>
+</body>
+</html>

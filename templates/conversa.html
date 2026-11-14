@@ -1,0 +1,192 @@
+<!DOCTYPE html>
+<html lang="pt-BR">
+<head>
+    <meta charset="UTF-8">
+    <title>Conversa</title>
+    <style>
+        * { margin: 0; padding: 0; box-sizing: border-box; font-family: 'Segoe UI', Arial, sans-serif; }
+        body {
+            min-height: 100vh;
+            background: linear-gradient(180deg, #d9f2d9 0%, #4a7a4a 100%);
+        }
+        nav {
+            display: flex;
+            align-items: center;
+            justify-content: space-between;
+            gap: 24px;
+            padding: 16px 32px;
+            background: #cdeecd;
+            flex-wrap: wrap;
+        }
+        .logo {
+            display: flex;
+            align-items: center;
+            gap: 6px;
+            font-weight: bold;
+            font-size: 22px;
+            color: #2f6b2f;
+            text-decoration: none;
+        }
+        .nav-center { display: flex; align-items: center; gap: 28px; flex: 1; justify-content: center; flex-wrap: wrap; }
+        .nav-center a { color: #2f6b2f; text-decoration: none; font-size: 16px; }
+        .busca-form { position: relative; display: flex; align-items: center; }
+        .busca {
+            border: none;
+            border-radius: 20px;
+            padding: 8px 36px 8px 16px;
+            background: #e9e9e9;
+            font-size: 14px;
+            width: 200px;
+        }
+        .busca-btn {
+            position: absolute;
+            right: 10px;
+            background: none;
+            border: none;
+            cursor: pointer;
+            font-size: 14px;
+        }
+        .nav-right { display: flex; align-items: center; gap: 12px; }
+        .notif-icon {
+            position: relative;
+            font-size: 20px;
+            text-decoration: none;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            width: 32px;
+            height: 32px;
+        }
+        .badge {
+            position: absolute;
+            top: -4px;
+            right: -4px;
+            background: #e53e3e;
+            color: white;
+            font-size: 11px;
+            font-weight: bold;
+            border-radius: 50%;
+            min-width: 18px;
+            height: 18px;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            padding: 0 4px;
+        }
+        .user-icon {
+            width: 32px;
+            height: 32px;
+            border-radius: 50%;
+            background: #ffffff;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            text-decoration: none;
+            font-size: 16px;
+        }
+        .sair-link {
+            color: #2f6b2f;
+            font-size: 13px;
+            text-decoration: none;
+        }
+
+        .titulo-conversa {
+            text-align: center;
+            color: #1f4d1f;
+            font-size: 22px;
+            font-weight: 500;
+            margin: 24px 0 0;
+        }
+        .thread {
+            max-width: 600px;
+            margin: 20px auto;
+            background: #ffffff;
+            border-radius: 24px;
+            padding: 24px;
+            display: flex;
+            flex-direction: column;
+            gap: 10px;
+            min-height: 300px;
+        }
+        .bolha {
+            max-width: 70%;
+            padding: 10px 16px;
+            border-radius: 16px;
+            font-size: 14px;
+        }
+        .minha { align-self: flex-end; background: #3d8f45; color: #fff; }
+        .dela { align-self: flex-start; background: #e9e9e9; color: #333; }
+        .hora { font-size: 11px; opacity: 0.7; margin-top: 4px; display: block; }
+
+        .envio-form {
+            display: flex;
+            gap: 10px;
+            max-width: 600px;
+            margin: 0 auto 40px;
+            padding: 0 24px;
+        }
+        .envio-form input {
+            flex: 1;
+            padding: 12px 18px;
+            border-radius: 20px;
+            border: none;
+            font-size: 15px;
+        }
+        .envio-form button {
+            padding: 12px 24px;
+            border-radius: 20px;
+            border: none;
+            background: #173d17;
+            color: #fff;
+            font-weight: bold;
+            cursor: pointer;
+        }
+    </style>
+</head>
+<body>
+    <nav>
+        <a class="logo" href="/home">🏠🌱 3R</a>
+        <div class="nav-center">
+            <a href="/comprar">Comprar</a>
+            <a href="/materiais">Vender</a>
+            <a href="/sobre">Sobre nós</a>
+            <form class="busca-form" method="GET" action="/comprar">
+                <input class="busca" type="text" name="q" placeholder="Buscar">
+                <button type="submit" class="busca-btn">🔍</button>
+            </form>
+        </div>
+        <div class="nav-right">
+            <a class="notif-icon" href="/mensagens" title="Mensagens">
+                💬
+                {% if mensagens_count and mensagens_count > 0 %}
+                <span class="badge">{{ mensagens_count }}</span>
+                {% endif %}
+            </a>
+            <a class="notif-icon" href="/interesses/recebidos" title="Interesses recebidos">
+                🔔
+                {% if notificacoes_count and notificacoes_count > 0 %}
+                <span class="badge">{{ notificacoes_count }}</span>
+                {% endif %}
+            </a>
+            <a class="user-icon" href="/perfil" title="Meu perfil">👤</a>
+            <a class="sair-link" href="/logout" title="Sair">Sair</a>
+        </div>
+    </nav>
+
+    <h1 class="titulo-conversa">{{ outra_empresa[1] }}</h1>
+
+    <div class="thread">
+        {% for m in mensagens %}
+        <div class="bolha {{ 'minha' if m[0] == session['empresa_id'] else 'dela' }}">
+            {{ m[1] }}
+            <span class="hora">{{ m[2] }}</span>
+        </div>
+        {% endfor %}
+    </div>
+
+    <form class="envio-form" method="POST">
+        <input type="text" name="conteudo" placeholder="Escreva uma mensagem..." required autocomplete="off">
+        <button type="submit">Enviar</button>
+    </form>
+</body>
+</html>

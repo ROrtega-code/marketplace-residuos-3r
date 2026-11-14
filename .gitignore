@@ -1,0 +1,18 @@
+# Segurança
+.secret_key
+.env
+*.pem
+*.key
+
+# Ambiente Python
+venv/
+.venv/
+__pycache__/
+*.pyc
+
+# Uploads
+static/uploads/
+
+# Backups
+*.sql.bak
+*.dump
