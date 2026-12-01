@@ -36,6 +36,7 @@ app.config['MAX_CONTENT_LENGTH'] = 5 * 1024 * 1024  # limite de 5 MB por envio (
 UPLOAD_FOLDER = os.path.join('static', 'uploads')
 EXTENSOES_PERMITIDAS = {'png', 'jpg', 'jpeg', 'gif', 'webp'}
 SENHA_MINIMA = 8
+UNIDADES_PERMITIDAS = {'g', 'kg', 't'}
 ESTADOS_BR = {'AC', 'AL', 'AP', 'AM', 'BA', 'CE', 'DF', 'ES', 'GO', 'MA', 'MT', 'MS',
               'MG', 'PA', 'PB', 'PR', 'PE', 'PI', 'RJ', 'RN', 'RS', 'RO', 'RR', 'SC',
               'SP', 'SE', 'TO'}
@@ -78,10 +79,7 @@ def email_valido(email):
 
 
 def quantidade_valida(valor):
-    try:
-        return float(valor) > 0
-    except (ValueError, TypeError):
-        return False
+    return isinstance(valor, str) and valor.isdigit() and int(valor) > 0
 
 
 def estado_valido(uf):
@@ -181,7 +179,10 @@ def novo_material():
         return render_template('novo_material.html', categorias=categorias, msg="Preencha todos os campos obrigatórios")
 
     if not quantidade_valida(quantidade):
-        return render_template('novo_material.html', categorias=categorias, msg="Quantidade precisa ser um número maior que zero")
+        return render_template('novo_material.html', categorias=categorias, msg="Quantidade precisa ser um número inteiro maior que zero")
+
+    if unidade not in UNIDADES_PERMITIDAS:
+        return render_template('novo_material.html', categorias=categorias, msg="Selecione uma unidade válida")
 
     nome_foto = None
     if foto and foto.filename:
@@ -244,7 +245,10 @@ def editar_material(material_id):
         return render_template('editar_material.html', material=material, categorias=categorias, msg="Preencha todos os campos obrigatórios")
 
     if not quantidade_valida(quantidade):
-        return render_template('editar_material.html', material=material, categorias=categorias, msg="Quantidade precisa ser um número maior que zero")
+        return render_template('editar_material.html', material=material, categorias=categorias, msg="Quantidade precisa ser um número inteiro maior que zero")
+
+    if unidade not in UNIDADES_PERMITIDAS:
+        return render_template('editar_material.html', material=material, categorias=categorias, msg="Selecione uma unidade válida")
 
     nome_foto = material[7]
     if foto and foto.filename:

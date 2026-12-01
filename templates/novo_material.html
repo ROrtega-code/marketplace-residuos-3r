@@ -114,10 +114,16 @@
                 <textarea name="descricao" rows="4" placeholder="Descreva o material"></textarea>
 
                 <label>Quantidade</label>
-                <input type="number" name="quantidade" step="0.01" min="0" placeholder="0" required>
+                <input type="number" name="quantidade" step="1" min="1"
+                       placeholder="Digite uma quantidade inteira" required>
 
                 <label>Unidade</label>
-                <input type="text" name="unidade" placeholder="Ex: kg, ton, unidade" required>
+                <select name="unidade" required>
+                    <option value="">Selecione a unidade</option>
+                    <option value="g">Gramas (g)</option>
+                    <option value="kg">Quilogramas (kg)</option>
+                    <option value="t">Toneladas (t)</option>
+                </select>
 
                 {% if msg %}
                 <div class="msg">{{ msg }}</div>
