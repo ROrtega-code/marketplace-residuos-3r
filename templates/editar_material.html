@@ -119,10 +119,14 @@
                 <textarea name="descricao" rows="4">{{ material[4] or '' }}</textarea>
 
                 <label>Quantidade</label>
-                <input type="number" name="quantidade" step="0.01" min="0" value="{{ material[5] }}" required>
+                <input type="number" name="quantidade" step="1" min="1" value="{{ material[5] }}" required>
 
                 <label>Unidade</label>
-                <input type="text" name="unidade" value="{{ material[6] }}" required>
+                <select name="unidade" required>
+                    <option value="g" {% if material[6] == 'g' %}selected{% endif %}>Gramas (g)</option>
+                    <option value="kg" {% if material[6] == 'kg' %}selected{% endif %}>Quilogramas (kg)</option>
+                    <option value="t" {% if material[6] == 't' %}selected{% endif %}>Toneladas (t)</option>
+                </select>
 
                 {% if msg %}
                 <div class="msg">{{ msg }}</div>
