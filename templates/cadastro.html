@@ -44,13 +44,15 @@
             font-size: 15px;
             margin: 14px 0 6px;
         }
-        input {
+        input, select {
             width: 100%;
             padding: 12px 18px;
             border: none;
             border-radius: 24px;
             font-size: 15px;
             outline: none;
+            background: #ffffff;
+            font-family: inherit;
         }
         .msg {
             background: #ffffff;
@@ -91,22 +93,34 @@
             <input type="text" name="nome_empresa" placeholder="Digite o nome da empresa" required>
 
             <label>CNPJ</label>
-            <input type="text" name="cnpj" placeholder="Digite o CNPJ" required>
+            <input type="text" id="cnpj" name="cnpj" maxlength="18" placeholder="00.000.000/0000-00" autocomplete="off" required>
 
             <label>E-mail</label>
             <input type="email" name="email" placeholder="Digite seu email" required>
 
             <label>Telefone</label>
-            <input type="text" name="telefone" placeholder="Digite o telefone">
+            <input type="text" id="telefone" name="telefone" inputmode="numeric" maxlength="15" placeholder="(00) 00000-0000">
 
             <label>Cidade</label>
             <input type="text" name="cidade" placeholder="Digite a cidade" required>
 
             <label>Estado (UF)</label>
-            <input type="text" name="estado" maxlength="2" placeholder="Ex: RS" required>
+            <input type="text" id="estado" name="estado" maxlength="2" placeholder="Ex: RS" required>
 
             <label>Segmento</label>
-            <input type="text" name="segmento" placeholder="Digite o segmento">
+            <select name="segmento" required>
+                <option value="" disabled selected>Selecione o segmento</option>
+                <option value="Calçados e couro">Calçados e couro</option>
+                <option value="Têxtil e confecção">Têxtil e confecção</option>
+                <option value="Metalurgia e metalmecânica">Metalurgia e metalmecânica</option>
+                <option value="Plásticos e borracha">Plásticos e borracha</option>
+                <option value="Madeira e móveis">Madeira e móveis</option>
+                <option value="Papel e embalagens">Papel e embalagens</option>
+                <option value="Construção civil">Construção civil</option>
+                <option value="Alimentos e bebidas">Alimentos e bebidas</option>
+                <option value="Comércio">Comércio</option>
+                <option value="Outros">Outros</option>
+            </select>
 
             <label>Senha</label>
             <input type="password" name="senha_1" placeholder="Digite sua senha" required>
@@ -121,5 +135,51 @@
             <a href="/login">Já tenho conta</a>
         </div>
     </div>
+
+    <script>
+        function somenteDigitos(valor) {
+            return valor.replace(/\D/g, '');
+        }
+
+        // CNPJ: 00.000.000/0000-00
+        // Aceita o CNPJ alfanumérico: 12 primeiras posições com letras e números,
+        // 2 últimas (dígitos verificadores) só números.
+        document.getElementById('cnpj').addEventListener('input', function () {
+            var limpo = this.value.toUpperCase().replace(/[^0-9A-Z]/g, '').slice(0, 14);
+            var d = limpo.slice(0, 12) + limpo.slice(12).replace(/\D/g, '');
+            var r = d;
+            if (d.length > 12) {
+                r = d.slice(0, 2) + '.' + d.slice(2, 5) + '.' + d.slice(5, 8) + '/' + d.slice(8, 12) + '-' + d.slice(12);
+            } else if (d.length > 8) {
+                r = d.slice(0, 2) + '.' + d.slice(2, 5) + '.' + d.slice(5, 8) + '/' + d.slice(8);
+            } else if (d.length > 5) {
+                r = d.slice(0, 2) + '.' + d.slice(2, 5) + '.' + d.slice(5);
+            } else if (d.length > 2) {
+                r = d.slice(0, 2) + '.' + d.slice(2);
+            }
+            this.value = r;
+        });
+
+        // Telefone: (00) 00000-0000 (celular) ou (00) 0000-0000 (fixo)
+        document.getElementById('telefone').addEventListener('input', function () {
+            var d = somenteDigitos(this.value).slice(0, 11);
+            var r = d;
+            if (d.length > 10) {
+                r = '(' + d.slice(0, 2) + ') ' + d.slice(2, 7) + '-' + d.slice(7);
+            } else if (d.length > 6) {
+                r = '(' + d.slice(0, 2) + ') ' + d.slice(2, 6) + '-' + d.slice(6);
+            } else if (d.length > 2) {
+                r = '(' + d.slice(0, 2) + ') ' + d.slice(2);
+            } else if (d.length > 0) {
+                r = '(' + d;
+            }
+            this.value = r;
+        });
+
+        // UF: só letras, maiúsculas
+        document.getElementById('estado').addEventListener('input', function () {
+            this.value = this.value.replace(/[^a-zA-Z]/g, '').toUpperCase();
+        });
+    </script>
 </body>
 </html>
